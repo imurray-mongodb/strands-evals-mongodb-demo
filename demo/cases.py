@@ -1,6 +1,4 @@
 """Build the question set from live sample_mflix. Ground truth is computed with pymongo, not a judge."""
-from __future__ import annotations
-
 import json
 import os
 from pathlib import Path
@@ -15,7 +13,7 @@ def build() -> list[dict]:
     m = db.movies
 
     def top(coll, pipeline):
-        return list(coll.aggregate(pipeline))[0]
+        return next(iter(coll.aggregate(pipeline)))
 
     year = top(m, [{"$match": {"year": {"$type": "number"}}}, {"$group": {"_id": "$year", "n": {"$sum": 1}}}, {"$sort": {"n": -1}}])
     genre = top(m, [{"$unwind": "$genres"}, {"$group": {"_id": "$genres", "n": {"$sum": 1}}}, {"$sort": {"n": -1}}])

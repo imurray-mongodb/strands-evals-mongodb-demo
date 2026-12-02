@@ -1,6 +1,4 @@
-"""Part 2: run variants A/B/C over the cases N times and write results/comparison.json."""
-from __future__ import annotations
-
+"""Part 2: run variants A/B/C over the cases N times and write the results under results/."""
 import argparse
 import json
 import statistics
@@ -10,7 +8,7 @@ from pathlib import Path
 from strands_evals import Case, Experiment
 
 from demo import cases as cases_mod
-from demo.agent import build_agent
+from demo.agent import MODEL, build_agent
 from demo.evaluators import ExactFactEvaluator
 
 RESULTS = Path(__file__).resolve().parent.parent / "results"
@@ -48,26 +46,28 @@ def main():
     data = (json.loads(Path(args.cases).read_text()) if args.cases else cases_mod.load())[: args.limit]
     cases = [Case(name=c["name"], input=c["input"], expected_output=c["expected"], metadata={"tier": c["tier"]}) for c in data]
     RESULTS.mkdir(exist_ok=True)
-    out: dict = {"model": __import__("demo.agent", fromlist=["MODEL"]).MODEL, "repeats": args.repeats, "variants": {}}
+    out: dict = {"model": MODEL, "repeats": args.repeats, "variants": {}}
 
     for variant in args.variants:
         runs = []
-        for r in range(args.repeats):
+        for n in range(1, args.repeats + 1):
             stats: dict = {}
-            exp = Experiment(cases=cases, evaluators=[ExactFactEvaluator()])
-            report = exp.run_evaluations(make_task(variant, stats))
-            per_case = {c["name"]: {"score": s, "output": o} for c, s, o in zip(report.cases, report.scores, [c.get("actual_output") for c in report.cases])}
-            for name, st in stats.items():
-                per_case.setdefault(name, {}).update(st)
-            acc = statistics.mean(report.scores)
-            runs.append({"accuracy": acc, "cases": per_case})
-            print(f"[{variant}] run {r + 1}/{args.repeats}: accuracy {acc:.2f}", flush=True)
-        accs = [r["accuracy"] for r in runs]
+            experiment = Experiment(cases=cases, evaluators=[ExactFactEvaluator()])
+            report = experiment.run_evaluations(make_task(variant, stats))
+            per_case = {
+                case["name"]: {"score": score, "output": case["actual_output"], **stats.get(case["name"], {})}
+                for case, score in zip(report.cases, report.scores)
+            }
+            accuracy = statistics.mean(report.scores)
+            runs.append({"accuracy": accuracy, "cases": per_case})
+            print(f"[{variant}] run {n}/{args.repeats}: accuracy {accuracy:.2f}", flush=True)
+        accuracies = [run["accuracy"] for run in runs]
+        all_cases = [c for run in runs for c in run["cases"].values()]
         out["variants"][variant] = {
-            "mean_accuracy": statistics.mean(accs),
-            "stdev": statistics.pstdev(accs),
-            "mean_tool_calls": statistics.mean(c.get("tool_calls", 0) for r in runs for c in r["cases"].values()),
-            "mean_total_tokens": statistics.mean(c.get("total_tokens", 0) for r in runs for c in r["cases"].values()),
+            "mean_accuracy": statistics.mean(accuracies),
+            "stdev": statistics.pstdev(accuracies),
+            "mean_tool_calls": statistics.mean(c.get("tool_calls", 0) for c in all_cases),
+            "mean_total_tokens": statistics.mean(c.get("total_tokens", 0) for c in all_cases),
             "runs": runs,
         }
         (RESULTS / args.out).write_text(json.dumps(out, indent=2, default=str))

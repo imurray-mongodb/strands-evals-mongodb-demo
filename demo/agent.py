@@ -1,6 +1,4 @@
 """Agent factory: one Strands harness agent, three variants (A baseline, B MCP, C MCP + Skills)."""
-from __future__ import annotations
-
 import os
 from pathlib import Path
 
@@ -30,25 +28,24 @@ def mcp_config() -> dict:
     }
 
 
-def build_agent(variant: str, instructions: str = BASE_INSTRUCTIONS, **extra):
+def build_agent(variant: str, instructions: str = BASE_INSTRUCTIONS):
     """variant: 'baseline' | 'mcp' | 'mcp_skills'.
 
     All built-in harness tools are off, so the only way to reach MongoDB is the MCP server.
     Persistence is off here; part 1 (persistence_demo.py) turns it on with strands-mongodb.
     """
-    kwargs = dict(
-        model=MODEL,
-        instructions=instructions,
-        builtin_tools=[],
-        builtin_plugins=[],
-        session=False,
-        memory=False,
-        skills=False,
-        callback_handler=None,
-    )
+    kwargs = {
+        "model": MODEL,
+        "instructions": instructions,
+        "builtin_tools": [],
+        "builtin_plugins": [],
+        "session": False,
+        "memory": False,
+        "skills": False,
+        "callback_handler": None,
+    }
     if variant in ("mcp", "mcp_skills"):
         kwargs["mcp_servers"] = mcp_config()
     if variant == "mcp_skills":
         kwargs["skills"] = str(ROOT / "skills")
-    kwargs.update(extra)
     return create_harness(**kwargs)

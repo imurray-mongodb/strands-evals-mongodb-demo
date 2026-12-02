@@ -3,8 +3,6 @@
 Run `python -m demo.persistence_demo tell`, then (a separate process) `python -m demo.persistence_demo recall`.
 The second process has no local state; everything it knows comes back from MongoDB.
 """
-from __future__ import annotations
-
 import asyncio
 import os
 import sys
@@ -20,17 +18,12 @@ DB = "strands_demo"
 SESSION_ID = os.environ.get("DEMO_SESSION_ID", "ian-demo")
 
 
-def build():
+def build_agent():
     cfg = {"database": DB, "connection_string": os.environ["MONGODB_RW_URI"]}
     storage = MongoDBStorage(cfg, collection="storage")
     memory = MongoDBMemoryStore(
         name="demo-memory", config=cfg, collection="memory", scope="ian", writable=True, extraction=True
     )
-    agent = create_agent(storage, memory)
-    return agent, memory
-
-
-def create_agent(storage, memory):
     return create_harness(
         model=MODEL,
         instructions=BASE_INSTRUCTIONS,
@@ -50,12 +43,15 @@ def show_atlas():
         print(f"  {DB}.{name}: {db[name].count_documents({})} documents")
 
 
+PROMPTS = {
+    "tell": "Please remember: my favourite film genre is Drama and I always want counts shown with thousands separators.",
+    "recall": "What did I tell you earlier about my favourite genre and number formatting?",
+}
+
+
 async def main(phase: str):
-    agent, _ = build()
-    if phase == "tell":
-        print(agent("Please remember: my favourite film genre is Drama and I always want counts shown with thousands separators."))
-    else:
-        print(agent("What did I tell you earlier about my favourite genre and number formatting?"))
+    agent = build_agent()
+    print(agent(PROMPTS[phase]))
     if agent.memory_manager:
         await agent.memory_manager.flush()  # memory extraction runs in the background
     print("\nWhat is now in Atlas:")
@@ -63,4 +59,6 @@ async def main(phase: str):
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else "tell"))
+    if len(sys.argv) != 2 or sys.argv[1] not in PROMPTS:
+        sys.exit(f"usage: python -m demo.persistence_demo {{{'|'.join(PROMPTS)}}}")
+    asyncio.run(main(sys.argv[1]))

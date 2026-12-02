@@ -59,7 +59,7 @@
               "output_tokens": 373,
               "total_tokens": 43117
             },
-            "big-cast": {
+            "cast-of-four": {
               "score": 1.0,
               "output": "**20,309 movies** have a `cast` array with exactly 4 entries.\n\nThis is unusually high, since it is about 95% of the 21,349 movies in the collection. A grouping by cast size confirmed the number. The only other cast sizes are 1 (301 movies), 2 (202) and 3 (175), so this copy of the data seems to have `cast` capped at 4 entries.\n",
               "seconds": 5.9,
@@ -144,7 +144,7 @@
               "output_tokens": 374,
               "total_tokens": 43124
             },
-            "big-cast": {
+            "cast-of-four": {
               "score": 1.0,
               "output": "**20,309 movies have a `cast` array with exactly 4 entries.** An aggregation grouping by `cast` size gave the same count as `{cast: {$size: 4}}`.\n\nThe number is high because this copy of the dataset has only 1 to 4 cast entries per movie. The counts by size are 301 with 1, 202 with 2, 175 with 3 and 20,309 with 4. The collection holds 21,349 movies in total.\n",
               "seconds": 6.5,
@@ -229,7 +229,7 @@
               "output_tokens": 341,
               "total_tokens": 43077
             },
-            "big-cast": {
+            "cast-of-four": {
               "score": 1.0,
               "output": "**20,309 movies** have a `cast` array with exactly 4 entries.\n\nAn aggregation grouping by `cast` size gave the same count. In this copy of the data, cast arrays have only 1 to 4 entries. Of the 21,349 movies, 20,309 have 4, 301 have 1, 202 have 2 and 175 have 3. The remaining 362 movies have no `cast` array.\n",
               "seconds": 6.1,
@@ -322,7 +322,7 @@
               "output_tokens": 339,
               "total_tokens": 45331
             },
-            "big-cast": {
+            "cast-of-four": {
               "score": 1.0,
               "output": "20,309 movies have a `cast` array with exactly 4 entries.\n\nThe size is odd, so I checked it with a second query. That query grouped movies by cast size and returned the same count for size 4. The only other cast sizes in the data are 1 (301 movies), 2 (202) and 3 (175). That means the `movies` collection holds no cast arrays longer than 4. This dataset appears to be capped at 4 cast members per movie. The collection has 21,349 movies in total.\n",
               "seconds": 8.5,
@@ -407,7 +407,7 @@
               "output_tokens": 352,
               "total_tokens": 45356
             },
-            "big-cast": {
+            "cast-of-four": {
               "score": 1.0,
               "output": "**20,309 movies** have a `cast` array with exactly 4 entries.\n\nAn aggregation grouped by `cast` size gave the same figure. The other sizes in this dataset are 1, 2 and 3 entries (301, 202 and 175 movies). The collection has 21,349 movies in total. The distribution is unusual, but it looks like a quirk of this copy of the data, not a query error. Cast lists seem to be capped at 4 entries.\n",
               "seconds": 8.7,
@@ -492,7 +492,7 @@
               "output_tokens": 377,
               "total_tokens": 45381
             },
-            "big-cast": {
+            "cast-of-four": {
               "score": 1.0,
               "output": "**20,309 movies** have a `cast` array with exactly 4 entries. I got the same number from a `$size` count and from a group-by-array-length aggregation.\n\nThis is out of 21,349 movies in total. Array lengths in this collection only run from 1 to 4. Of the movies with a `cast` array, 301 have 1 entry, 202 have 2 and 175 have 3. The collection seems to cap `cast` at 4 names, which is why so many movies land on exactly 4.\n",
               "seconds": 9.2,

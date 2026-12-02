@@ -1,45 +1,38 @@
 """Deterministic evaluator: does the answer contain the ground-truth value?"""
-from __future__ import annotations
-
 import re
 
 from strands_evals.evaluators import Evaluator
 from strands_evals.types import EvaluationData, EvaluationOutput
 
-_NUM = re.compile(r"-?\d[\d,]*\.?\d*")
+_NUMBER = re.compile(r"-?\d[\d,]*\.?\d*")
 
 
 def _numbers(text: str) -> list[float]:
-    out = []
-    for tok in _NUM.findall(text):
-        tok = tok.replace(",", "").rstrip(".")
+    values = []
+    for token in _NUMBER.findall(text):
         try:
-            out.append(float(tok))
+            values.append(float(token.replace(",", "").rstrip(".")))
         except ValueError:
             pass
-    return out
+    return values
+
+
+def _matches(expected: str, actual: str) -> bool:
+    """A list answer ("a | b") needs every name; a number needs an exact numeric match anywhere in the
+    answer; anything else is a case-insensitive substring."""
+    if " | " in expected:
+        return all(part.lower() in actual.lower() for part in expected.split(" | "))
+    try:
+        want = float(expected)
+    except ValueError:
+        return expected.lower() in actual.lower()
+    return any(abs(n - want) < 1e-9 for n in _numbers(actual))
 
 
 class ExactFactEvaluator(Evaluator[str, str]):
-    """Pass if the expected number (exact) or name (case-insensitive substring) appears in the output."""
-
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-
-    def evaluate(self, evaluation_case: EvaluationData[str, str]) -> EvaluationOutput:
+    def evaluate(self, evaluation_case: EvaluationData[str, str]) -> list[EvaluationOutput]:
         expected = str(evaluation_case.expected_output).strip()
-        actual = str(evaluation_case.actual_output or "")
-        if " | " in expected:  # a list answer: every name must appear
-            parts = expected.split(" | ")
-            ok = all(p.lower() in actual.lower() for p in parts)
-            return [EvaluationOutput(score=1.0 if ok else 0.0, test_pass=ok,
-                                     reason=f"expected all of {parts} {'found' if ok else 'not all found'}",
-                                     label="correct" if ok else "incorrect")]
-        try:
-            want = float(expected)
-            ok = any(abs(n - want) < 1e-9 for n in _numbers(actual))
-        except ValueError:
-            ok = expected.lower() in actual.lower()
+        ok = _matches(expected, str(evaluation_case.actual_output or ""))
         return [
             EvaluationOutput(
                 score=1.0 if ok else 0.0,

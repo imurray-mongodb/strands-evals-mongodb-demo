@@ -13,10 +13,10 @@ Needs Node (for `npx mongodb-mcp-server`) and an Atlas cluster with `sample_mfli
 
 ## Run order
 1. `python -m demo.cases` builds `cases.json` (ground truth via pymongo).
-2. `python -m demo.persistence_demo tell` then `recall`: sessions and memory in Atlas.
+2. `python -m demo.persistence_demo tell`, then `python -m demo.persistence_demo recall`: sessions and memory in Atlas.
 3. `python -m demo.run_comparison --repeats 3`: A/B/C comparison into `results/comparison.json`.
-3b. Harder set: `python -m demo.cases_hard`, then `python -m demo.run_comparison --cases cases_hard.json --out comparison_hard.json --variants mcp mcp_skills`.
-4. `python -m demo.optimize_agent` writes `experiment.json`, then run the Dockerfile. The optimizer runs model-written shell commands, so use the container.
+4. Harder set: `python -m demo.cases_hard`, then `python -m demo.run_comparison --cases cases_hard.json --out comparison_hard.json --variants mcp mcp_skills`.
+5. `python -m demo.optimize_agent` writes `experiment.json`, then build and run the Dockerfile. The optimizer runs model-written shell commands, so use the container.
 
 ## Known limits
 - 12 questions, 3 repeats, one dataset.

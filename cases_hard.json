@@ -36,7 +36,7 @@
     "tier": "aggregate"
   },
   {
-    "name": "big-cast",
+    "name": "cast-of-four",
     "input": "How many movies have a cast array with exactly 4 entries?",
     "expected": "20309",
     "tier": "arrays"
