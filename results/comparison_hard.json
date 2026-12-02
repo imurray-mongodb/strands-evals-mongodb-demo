@@ -1,0 +1,532 @@
+{
+  "model": "anthropic/claude-sonnet-5-5",
+  "repeats": 3,
+  "variants": {
+    "mcp": {
+      "mean_accuracy": 0.9333333333333333,
+      "stdev": 0.04714045207910316,
+      "mean_tool_calls": 1.3333333333333333,
+      "mean_total_tokens": 46075.26666666667,
+      "runs": [
+        {
+          "accuracy": 0.9,
+          "cases": {
+            "join-most-commented": {
+              "score": 1.0,
+              "output": "**The Taking of Pelham 1 2 3** has the most comments, with 161.\n\nThe next two are About a Boy and Terminator Salvation, with 158 each. I grouped `comments` by `movie_id` and joined to `movies._id` to get the title.\n",
+              "seconds": 4.6,
+              "tool_calls": 1,
+              "output_tokens": 344,
+              "total_tokens": 43115
+            },
+            "top3-directors": {
+              "score": 1.0,
+              "output": "The top three directors are **Hayao Miyazaki**, **Satyajit Ray** and **Quentin Tarantino**.\n\nEach has at least 10 movies with a numeric imdb.rating:\n\n| Director | Movies | Avg imdb.rating |\n|---|---|---|\n| Hayao Miyazaki | 17 | 8.05 |\n| Satyajit Ray | 14 | 8.04 |\n| Quentin Tarantino | 14 | 7.80 |\n\nDavid Fincher is next at 7.78, across 10 movies.\n",
+              "seconds": 4.1,
+              "tool_calls": 1,
+              "output_tokens": 454,
+              "total_tokens": 43285
+            },
+            "year-as-string": {
+              "score": 1.0,
+              "output": "**35 movies** store `year` as a string. The other 21,314 movies store it as an int. Two queries agree on this: a count with `$type: \"string\"` and a group-by on the type of `year`.\n",
+              "seconds": 3.7,
+              "tool_calls": 2,
+              "output_tokens": 368,
+              "total_tokens": 43133
+            },
+            "viewer-beats-imdb": {
+              "score": 1.0,
+              "output": "**31 movies** have `tomatoes.viewer.rating` strictly greater than `imdb.rating`, counting only movies where both fields are numbers.\n\nI compared the raw values as the question asks. The Rotten Tomatoes viewer rating is on a 0\u20135 scale and IMDb is on a 0\u201310 scale. That is likely why so few movies qualify.\n",
+              "seconds": 5.8,
+              "tool_calls": 1,
+              "output_tokens": 430,
+              "total_tokens": 43122
+            },
+            "dec-2010": {
+              "score": 1.0,
+              "output": "70 movies have a `released` date in December 2010.\n\nI got this from a date-range count (1 December 2010 up to, but not including, 1 January 2011, in UTC). A second query that matched on the year and month of each date also returned 70.\n",
+              "seconds": 5.4,
+              "tool_calls": 2,
+              "output_tokens": 541,
+              "total_tokens": 64548
+            },
+            "genre-pair": {
+              "score": 1.0,
+              "output": "**Comedy and Drama** is the most common pair. It appears together in the first two genres of 2,233 movies.\n\nNext most common:\n- Drama and Romance: 1,042\n- Crime and Drama: 995\n- Biography and Drama: 653\n- Action and Adventure: 643\n\nI only counted movies with at least two genres, since a movie with one genre has no pair.\n",
+              "seconds": 5.2,
+              "tool_calls": 1,
+              "output_tokens": 373,
+              "total_tokens": 43117
+            },
+            "big-cast": {
+              "score": 1.0,
+              "output": "**20,309 movies** have a `cast` array with exactly 4 entries.\n\nThis is unusually high, since it is about 95% of the 21,349 movies in the collection. A grouping by cast size confirmed the number. The only other cast sizes are 1 (301 movies), 2 (202) and 3 (175), so this copy of the data seems to have `cast` capped at 4 entries.\n",
+              "seconds": 5.9,
+              "tool_calls": 3,
+              "output_tokens": 693,
+              "total_tokens": 64902
+            },
+            "explain-docs-examined": {
+              "score": 0.0,
+              "output": "**totalDocsExamined is 7,345.** The query did a full collection scan (COLLSCAN), and no index was used (`totalKeysExamined` is 0).\n\nThe tool's `find` explain applied a default limit of 10. The scan stopped once it had found 10 matches, so it returned 10 documents (`nReturned` is 10) after examining 7,345. Without that limit, the query would examine the whole collection.\n",
+              "seconds": 4.8,
+              "tool_calls": 1,
+              "output_tokens": 318,
+              "total_tokens": 44264
+            },
+            "distinct-languages": {
+              "score": 1.0,
+              "output": "There are **231** distinct languages across all movies' `languages` arrays.\n\nI unwound the `languages` arrays, grouped by value, and counted the groups. The count is exact-match, so spelling or casing variants of the same language would count separately. I did not check for those.\n",
+              "seconds": 3.4,
+              "tool_calls": 1,
+              "output_tokens": 260,
+              "total_tokens": 42767
+            },
+            "nolan-avg": {
+              "score": 1.0,
+              "output": "The average imdb.rating of Christopher Nolan's movies is **8.34**.\n\nThis covers 9 movies in `sample_mflix.movies` where \"Christopher Nolan\" appears in `directors`. All 9 have numeric ratings, so none were excluded. The unrounded average is 8.3444.\n",
+              "seconds": 3.7,
+              "tool_calls": 1,
+              "output_tokens": 402,
+              "total_tokens": 43299
+            }
+          }
+        },
+        {
+          "accuracy": 0.9,
+          "cases": {
+            "join-most-commented": {
+              "score": 1.0,
+              "output": "**The Taking of Pelham 1 2 3** has the most comments, with 161. Ocean's Eleven and Terminator Salvation are tied for second at 158 each.\n",
+              "seconds": 3.5,
+              "tool_calls": 1,
+              "output_tokens": 317,
+              "total_tokens": 43100
+            },
+            "top3-directors": {
+              "score": 1.0,
+              "output": "The three directors with the highest average imdb.rating, among those with at least 10 rated movies, are **Hayao Miyazaki** (about 8.05), **Satyajit Ray** (about 8.04) and **Quentin Tarantino** (7.80).\n\n| Director | Rated movies | Average imdb.rating |\n|---|---|---|\n| Hayao Miyazaki | 17 | 8.05 |\n| Satyajit Ray | 14 | 8.04 |\n| Quentin Tarantino | 14 | 7.80 |\n\nDavid Fincher was fourth at 7.78, just behind Tarantino.\n",
+              "seconds": 4.3,
+              "tool_calls": 1,
+              "output_tokens": 477,
+              "total_tokens": 43302
+            },
+            "year-as-string": {
+              "score": 1.0,
+              "output": "**35 movies** store `year` as a string. The other 21,314 store it as an int.\n\nI counted with `{\"year\": {\"$type\": \"string\"}}`, then grouped by `$type` of `year` to confirm. Those are the only two types present.\n",
+              "seconds": 3.5,
+              "tool_calls": 2,
+              "output_tokens": 382,
+              "total_tokens": 43129
+            },
+            "viewer-beats-imdb": {
+              "score": 1.0,
+              "output": "**31 movies** have a `tomatoes.viewer.rating` strictly greater than `imdb.rating`, counting only movies where both fields are numbers.\n\nI compared the raw values. `tomatoes.viewer.rating` is usually on a 0\u20135 scale and `imdb.rating` on a 0\u201310 scale, so the count is small. I did not rescale either field.\n",
+              "seconds": 5.7,
+              "tool_calls": 1,
+              "output_tokens": 428,
+              "total_tokens": 43123
+            },
+            "dec-2010": {
+              "score": 1.0,
+              "output": "70 movies have a `released` date in December 2010. I counted dates from 2010-12-01 up to but not including 2011-01-01, in UTC.\n\nI didn't separately check for release dates stored at non-midnight times near the month boundaries.\n",
+              "seconds": 3.3,
+              "tool_calls": 1,
+              "output_tokens": 354,
+              "total_tokens": 42490
+            },
+            "genre-pair": {
+              "score": 1.0,
+              "output": "The pair that occurs together most often is **Comedy and Drama**, in 2,233 movies.\n\nI took the first two entries of each movie's `genres` array and ignored their order. I only counted movies with at least two genres. The next most common pairs were Drama and Romance (1,042), Crime and Drama (995), Biography and Drama (653), and Action and Adventure (643).\n",
+              "seconds": 4.8,
+              "tool_calls": 1,
+              "output_tokens": 374,
+              "total_tokens": 43124
+            },
+            "big-cast": {
+              "score": 1.0,
+              "output": "**20,309 movies have a `cast` array with exactly 4 entries.** An aggregation grouping by `cast` size gave the same count as `{cast: {$size: 4}}`.\n\nThe number is high because this copy of the dataset has only 1 to 4 cast entries per movie. The counts by size are 301 with 1, 202 with 2, 175 with 3 and 20,309 with 4. The collection holds 21,349 movies in total.\n",
+              "seconds": 6.5,
+              "tool_calls": 3,
+              "output_tokens": 745,
+              "total_tokens": 64911
+            },
+            "explain-docs-examined": {
+              "score": 0.0,
+              "output": "`totalDocsExamined` is **7,345**.\n\nThe tool applied its default limit of 10 to the `find`. The plan was a `LIMIT` over a `COLLSCAN`, with no index used (`totalKeysExamined` is 0). The scan stopped after it found 10 matches, so 7,345 is lower than the full collection size. Without the limit, the scan would examine every document in the collection.\n",
+              "seconds": 4.5,
+              "tool_calls": 1,
+              "output_tokens": 313,
+              "total_tokens": 44270
+            },
+            "distinct-languages": {
+              "score": 1.0,
+              "output": "There are **231** distinct languages across all movies' `languages` arrays.\n\nI unwound `languages`, grouped by value, and counted the groups. Each string is counted as it is stored, so spelling or casing variants would count separately. I didn't check for those.\n",
+              "seconds": 3.6,
+              "tool_calls": 1,
+              "output_tokens": 255,
+              "total_tokens": 42758
+            },
+            "nolan-avg": {
+              "score": 1.0,
+              "output": "The average imdb.rating of Christopher Nolan's movies is **8.34**.\n\nThat covers 9 movies, and all 9 have numeric ratings. They are Following, Memento, Insomnia, Batman Begins, The Dark Knight, The Prestige, Interstellar, The Dark Knight Rises and Inception. The unrounded average is 8.3444.\n",
+              "seconds": 4.0,
+              "tool_calls": 1,
+              "output_tokens": 423,
+              "total_tokens": 43308
+            }
+          }
+        },
+        {
+          "accuracy": 1.0,
+          "cases": {
+            "join-most-commented": {
+              "score": 1.0,
+              "output": "**\"The Taking of Pelham 1 2 3\"** has the most comments, with 161 documents in the comments collection.\n\nNext are \"Ocean's Eleven\" and \"Terminator Salvation\", with 158 each.\n",
+              "seconds": 3.3,
+              "tool_calls": 1,
+              "output_tokens": 331,
+              "total_tokens": 43114
+            },
+            "top3-directors": {
+              "score": 1.0,
+              "output": "The three directors with the highest average imdb.rating are **Hayao Miyazaki** (about 8.05), **Satyajit Ray** (about 8.04) and **Quentin Tarantino** (7.80).\n\nEach has at least 10 movies with a numeric imdb.rating. Miyazaki has 17 such movies, Ray has 14 and Tarantino has 14. David Fincher was fourth, at about 7.78 across 10 movies.\n",
+              "seconds": 3.8,
+              "tool_calls": 1,
+              "output_tokens": 422,
+              "total_tokens": 43293
+            },
+            "year-as-string": {
+              "score": 1.0,
+              "output": "**35 movies** store `year` as a string. The other 21,314 store it as an int. Both a `$type: \"string\"` count and a group-by-type aggregation returned 35.\n",
+              "seconds": 4.5,
+              "tool_calls": 2,
+              "output_tokens": 361,
+              "total_tokens": 43120
+            },
+            "viewer-beats-imdb": {
+              "score": 1.0,
+              "output": "**31 movies** have a `tomatoes.viewer.rating` strictly greater than their `imdb.rating`, counting only movies where both fields are numbers.\n\nI compared the raw values. The two scales differ: Tomatoes viewer ratings run 0\u20135 and IMDb ratings run 0\u201310. That is probably why the count is so small.\n",
+              "seconds": 5.3,
+              "tool_calls": 1,
+              "output_tokens": 428,
+              "total_tokens": 43132
+            },
+            "dec-2010": {
+              "score": 1.0,
+              "output": "70 movies have a `released` date in December 2010.\n\nI counted `released` values from 2010-12-01 up to but not including 2011-01-01, using UTC boundaries. I didn't check the field's type or look at movies released near the month edges.\n",
+              "seconds": 2.8,
+              "tool_calls": 1,
+              "output_tokens": 313,
+              "total_tokens": 42449
+            },
+            "genre-pair": {
+              "score": 1.0,
+              "output": "**Comedy and Drama** is the most common pair among each movie's first two genres. It appears in 2,233 movies, ignoring order.\n\nThe next most common pairs are Drama and Romance (1,042) and Crime and Drama (995). I only counted movies with at least two genres.\n",
+              "seconds": 5.2,
+              "tool_calls": 1,
+              "output_tokens": 341,
+              "total_tokens": 43077
+            },
+            "big-cast": {
+              "score": 1.0,
+              "output": "**20,309 movies** have a `cast` array with exactly 4 entries.\n\nAn aggregation grouping by `cast` size gave the same count. In this copy of the data, cast arrays have only 1 to 4 entries. Of the 21,349 movies, 20,309 have 4, 301 have 1, 202 have 2 and 175 have 3. The remaining 362 movies have no `cast` array.\n",
+              "seconds": 6.1,
+              "tool_calls": 3,
+              "output_tokens": 680,
+              "total_tokens": 64840
+            },
+            "explain-docs-examined": {
+              "score": 1.0,
+              "output": "The query examines **21,349 documents** (`totalDocsExamined: 21349`).\n\nIt ran as a full collection scan (`COLLSCAN`), because there is no index on `year`. It returned 515 documents and examined 0 index keys. It took about 18 ms.\n",
+              "seconds": 4.0,
+              "tool_calls": 1,
+              "output_tokens": 275,
+              "total_tokens": 44106
+            },
+            "distinct-languages": {
+              "score": 1.0,
+              "output": "There are **231** distinct languages across all movies' `languages` arrays.\n\nI unwound the `languages` array, grouped by language value, and counted the groups. Values are matched exactly, so spelling or case variants of the same language would be counted separately.\n",
+              "seconds": 3.1,
+              "tool_calls": 1,
+              "output_tokens": 252,
+              "total_tokens": 42767
+            },
+            "nolan-avg": {
+              "score": 1.0,
+              "output": "The average imdb.rating of Christopher Nolan's movies is **8.34**.\n\nAll 9 movies with him in `directors` have numeric ratings: Following, Memento, Insomnia, Batman Begins, The Dark Knight, The Prestige, Interstellar, The Dark Knight Rises and Inception. The unrounded average is 8.3444.\n",
+              "seconds": 3.9,
+              "tool_calls": 1,
+              "output_tokens": 420,
+              "total_tokens": 43293
+            }
+          }
+        }
+      ]
+    },
+    "mcp_skills": {
+      "mean_accuracy": 0.9,
+      "stdev": 0.0,
+      "mean_tool_calls": 1.4,
+      "mean_total_tokens": 50034.933333333334,
+      "runs": [
+        {
+          "accuracy": 0.9,
+          "cases": {
+            "join-most-commented": {
+              "score": 1.0,
+              "output": "**The Taking of Pelham 1 2 3** has the most comments, with 161.\n\nFour movies tie for second place with 158 comments each. They are Ocean's Eleven, 50 First Dates, About a Boy and Terminator Salvation.\n",
+              "seconds": 4.1,
+              "tool_calls": 1,
+              "output_tokens": 341,
+              "total_tokens": 45453
+            },
+            "top3-directors": {
+              "score": 1.0,
+              "output": "The three directors with the highest average imdb.rating are **Hayao Miyazaki** (about 8.05), **Satyajit Ray** (about 8.04) and **Quentin Tarantino** (7.80).\n\nEach has at least 10 movies with a numeric imdb.rating. Miyazaki has 17, Ray has 14 and Tarantino has 14. David Fincher is next at 7.78 with 10 movies.\n",
+              "seconds": 4.9,
+              "tool_calls": 1,
+              "output_tokens": 414,
+              "total_tokens": 45515
+            },
+            "year-as-string": {
+              "score": 1.0,
+              "output": "**35 movies** store `year` as a string. The other 21,314 store it as an int.\n\nI checked this two ways. A count with `{year: {$type: \"string\"}}` returned 35. A `$group` on `$type` of `year` split the collection into int (21,314) and string (35). No movies are missing `year` or store it as another type.\n",
+              "seconds": 5.2,
+              "tool_calls": 2,
+              "output_tokens": 410,
+              "total_tokens": 45411
+            },
+            "viewer-beats-imdb": {
+              "score": 1.0,
+              "output": "**31 movies** have `tomatoes.viewer.rating` strictly greater than `imdb.rating`, counting only movies where both fields are numbers.\n\nThe count is low because the two scales differ: Tomatoes viewer ratings are out of 5 and IMDb ratings are out of 10. I compared the raw values without rescaling.\n",
+              "seconds": 3.8,
+              "tool_calls": 1,
+              "output_tokens": 393,
+              "total_tokens": 45243
+            },
+            "dec-2010": {
+              "score": 1.0,
+              "output": "**70 movies** in `sample_mflix.movies` have a `released` date in December 2010. A date-range count and a separate year/month aggregation both returned 70 (UTC).\n",
+              "seconds": 5.9,
+              "tool_calls": 2,
+              "output_tokens": 536,
+              "total_tokens": 67912
+            },
+            "genre-pair": {
+              "score": 1.0,
+              "output": "**Comedy** and **Drama** are the most common pair. They appear together in the first two genres of 2,233 movies, ignoring order.\n\nNext are Drama and Romance (1,042), then Crime and Drama (995). I only counted movies that have at least two genres.\n",
+              "seconds": 16.4,
+              "tool_calls": 1,
+              "output_tokens": 339,
+              "total_tokens": 45331
+            },
+            "big-cast": {
+              "score": 1.0,
+              "output": "20,309 movies have a `cast` array with exactly 4 entries.\n\nThe size is odd, so I checked it with a second query. That query grouped movies by cast size and returned the same count for size 4. The only other cast sizes in the data are 1 (301 movies), 2 (202) and 3 (175). That means the `movies` collection holds no cast arrays longer than 4. This dataset appears to be capped at 4 cast members per movie. The collection has 21,349 movies in total.\n",
+              "seconds": 8.5,
+              "tool_calls": 3,
+              "output_tokens": 706,
+              "total_tokens": 68249
+            },
+            "explain-docs-examined": {
+              "score": 0.0,
+              "output": "**totalDocsExamined is 7,345.**\n\nThe explain tool applied a default limit of 10 to the find. The plan was a COLLSCAN under a LIMIT stage, and it stopped after finding 10 matches (nReturned = 10). Without the limit, a full scan would examine the whole collection, since there is no index on `year`.\n",
+              "seconds": 2.7,
+              "tool_calls": 1,
+              "output_tokens": 292,
+              "total_tokens": 46459
+            },
+            "distinct-languages": {
+              "score": 1.0,
+              "output": "There are **231** distinct languages across all movies' `languages` arrays.\n\nI ran this by unwinding `languages`, grouping on each value and counting the groups. The match is exact, so a variant spelling of the same language would count as a separate entry.\n",
+              "seconds": 3.2,
+              "tool_calls": 1,
+              "output_tokens": 258,
+              "total_tokens": 45039
+            },
+            "nolan-avg": {
+              "score": 1.0,
+              "output": "The average imdb.rating of Christopher Nolan's movies is **8.34**. It covers 9 movies that have a numeric rating.\n\nThe nine ratings are Following (7.6), Memento (8.5), Insomnia (7.2), Batman Begins (8.3), The Dark Knight (9.0), The Prestige (8.5), Interstellar (8.7), The Dark Knight Rises (8.5) and Inception (8.8). The unrounded average is 8.3444.\n",
+              "seconds": 4.4,
+              "tool_calls": 1,
+              "output_tokens": 466,
+              "total_tokens": 45619
+            }
+          }
+        },
+        {
+          "accuracy": 0.9,
+          "cases": {
+            "join-most-commented": {
+              "score": 1.0,
+              "output": "**The Taking of Pelham 1 2 3** has the most comments, with 161 documents in the comments collection.\n\nThe next four movies are tied at 158 comments each: 50 First Dates, About a Boy, Terminator Salvation and Ocean's Eleven.\n",
+              "seconds": 4.0,
+              "tool_calls": 1,
+              "output_tokens": 347,
+              "total_tokens": 45447
+            },
+            "top3-directors": {
+              "score": 1.0,
+              "output": "The three directors with the highest average imdb.rating are **Hayao Miyazaki** (about 8.05), **Satyajit Ray** (about 8.04) and **Quentin Tarantino** (7.80).\n\nThese figures only count directors with at least 10 movies that have a numeric imdb.rating. Miyazaki has 17 such movies, Ray has 14 and Tarantino has 14. David Fincher is next at 7.78.\n",
+              "seconds": 4.9,
+              "tool_calls": 1,
+              "output_tokens": 417,
+              "total_tokens": 45488
+            },
+            "year-as-string": {
+              "score": 1.0,
+              "output": "**35 movies** store `year` as a string. The other 21,314 store it as an int.\n\nI checked this two ways. A count with `$type: \"string\"` returned 35. A `$group` on `$type` of `year` returned only two types, int (21,314) and string (35).\n",
+              "seconds": 4.3,
+              "tool_calls": 2,
+              "output_tokens": 389,
+              "total_tokens": 45402
+            },
+            "viewer-beats-imdb": {
+              "score": 1.0,
+              "output": "**31 movies** have `tomatoes.viewer.rating` strictly greater than `imdb.rating`, among movies where both fields are numbers.\n\nI compared the raw values. `tomatoes.viewer.rating` is on a 0\u20135 scale and `imdb.rating` is on a 0\u201310 scale, which is why the count is so low.\n",
+              "seconds": 4.2,
+              "tool_calls": 1,
+              "output_tokens": 435,
+              "total_tokens": 45383
+            },
+            "dec-2010": {
+              "score": 1.0,
+              "output": "70 movies have a `released` date in December 2010.\n\nI counted them two ways, with a date-range filter and with a year/month aggregation, and both gave 70. Both use UTC, so a movie released near midnight on a month boundary could land in a different month in another timezone.\n",
+              "seconds": 5.8,
+              "tool_calls": 2,
+              "output_tokens": 556,
+              "total_tokens": 67943
+            },
+            "genre-pair": {
+              "score": 1.0,
+              "output": "**Comedy and Drama** is the most common pair among the first two genres, appearing together in 2,233 movies.\n\nI only counted movies with at least two genres, and I sorted each pair so the order didn't matter. The next most common pairs were Drama and Romance (1,042) and Crime and Drama (995).\n",
+              "seconds": 3.9,
+              "tool_calls": 1,
+              "output_tokens": 352,
+              "total_tokens": 45356
+            },
+            "big-cast": {
+              "score": 1.0,
+              "output": "**20,309 movies** have a `cast` array with exactly 4 entries.\n\nAn aggregation grouped by `cast` size gave the same figure. The other sizes in this dataset are 1, 2 and 3 entries (301, 202 and 175 movies). The collection has 21,349 movies in total. The distribution is unusual, but it looks like a quirk of this copy of the data, not a query error. Cast lists seem to be capped at 4 entries.\n",
+              "seconds": 8.7,
+              "tool_calls": 3,
+              "output_tokens": 700,
+              "total_tokens": 68251
+            },
+            "explain-docs-examined": {
+              "score": 0.0,
+              "output": "The explain reports **totalDocsExamined = 7345** for `{year: 1999}` on `movies`.\n\nThe query ran as a full collection scan (COLLSCAN) with no index on `year`, so `totalKeysExamined` is 0. The tool's default `find` limit of 10 stopped the scan early. It returned 10 documents after examining 7345. Without that limit, the scan would examine the whole collection.\n",
+              "seconds": 3.0,
+              "tool_calls": 1,
+              "output_tokens": 317,
+              "total_tokens": 46527
+            },
+            "distinct-languages": {
+              "score": 1.0,
+              "output": "There are **231** distinct languages across all movies' `languages` arrays.\n\nI got this by unwinding `languages`, grouping on each value, and counting the groups in the `movies` collection. Movies with no `languages` field are skipped by the unwind. Values are compared exactly, so spelling or case variants would count as separate languages.\n",
+              "seconds": 3.7,
+              "tool_calls": 1,
+              "output_tokens": 285,
+              "total_tokens": 45054
+            },
+            "nolan-avg": {
+              "score": 1.0,
+              "output": "The average imdb.rating for Christopher Nolan's movies is **8.34**.\n\nIt covers 9 movies, and all 9 have numeric ratings. The unrounded average is 8.3444.\n",
+              "seconds": 3.7,
+              "tool_calls": 1,
+              "output_tokens": 415,
+              "total_tokens": 45601
+            }
+          }
+        },
+        {
+          "accuracy": 0.9,
+          "cases": {
+            "join-most-commented": {
+              "score": 1.0,
+              "output": "**The Taking of Pelham 1 2 3** has the most comments, with 161.\n\nThe next two are tied at 158 comments each: *50 First Dates* and *Terminator Salvation*. I grouped `comments` by `movie_id` and joined each group to `movies._id` to get the title.\n",
+              "seconds": 4.4,
+              "tool_calls": 1,
+              "output_tokens": 355,
+              "total_tokens": 45379
+            },
+            "top3-directors": {
+              "score": 1.0,
+              "output": "The three directors with the highest average imdb.rating are **Hayao Miyazaki** (about 8.05), **Satyajit Ray** (about 8.04) and **Quentin Tarantino** (7.80).\n\nEach has at least 10 movies with a numeric imdb.rating: Miyazaki has 17, Ray has 14 and Tarantino has 14. David Fincher is next at 7.78 across 10 movies.\n",
+              "seconds": 5.1,
+              "tool_calls": 1,
+              "output_tokens": 414,
+              "total_tokens": 45497
+            },
+            "year-as-string": {
+              "score": 1.0,
+              "output": "**35 movies** store `year` as a string. The other 21,314 store it as an int. I got both numbers from a `$type: \"string\"` count and a `$group` on `$type` of `year`, and they agree.\n",
+              "seconds": 4.1,
+              "tool_calls": 2,
+              "output_tokens": 371,
+              "total_tokens": 45378
+            },
+            "viewer-beats-imdb": {
+              "score": 1.0,
+              "output": "**31 movies** have `tomatoes.viewer.rating` strictly greater than `imdb.rating`, counting only movies where both fields are numeric.\n\nThe count is low because the two scales differ: Rotten Tomatoes viewer ratings run 0\u20135 and IMDb ratings run 0\u201310. I compared the raw values without rescaling, as you asked.\n",
+              "seconds": 4.4,
+              "tool_calls": 1,
+              "output_tokens": 412,
+              "total_tokens": 45268
+            },
+            "dec-2010": {
+              "score": 1.0,
+              "output": "**70 movies** in `sample_mflix.movies` have a `released` date in December 2010.\n\nI counted them two ways and both gave 70. One was a date range from 2010-12-01 up to but not including 2011-01-01. The other matched on year and month using `$year` and `$month`, over documents where `released` is a date type.\n",
+              "seconds": 6.1,
+              "tool_calls": 2,
+              "output_tokens": 628,
+              "total_tokens": 68050
+            },
+            "genre-pair": {
+              "score": 1.0,
+              "output": "The pair that occurs together most often is **Comedy and Drama**. It shows up in the first two genres of 2,233 movies.\n\nI only counted movies with at least two genres, and I sorted each pair so the order didn't matter. The next most common pairs were Drama and Romance (1,042), Crime and Drama (995), Biography and Drama (653), and Action and Adventure (643).\n",
+              "seconds": 4.3,
+              "tool_calls": 1,
+              "output_tokens": 377,
+              "total_tokens": 45381
+            },
+            "big-cast": {
+              "score": 1.0,
+              "output": "**20,309 movies** have a `cast` array with exactly 4 entries. I got the same number from a `$size` count and from a group-by-array-length aggregation.\n\nThis is out of 21,349 movies in total. Array lengths in this collection only run from 1 to 4. Of the movies with a `cast` array, 301 have 1 entry, 202 have 2 and 175 have 3. The collection seems to cap `cast` at 4 names, which is why so many movies land on exactly 4.\n",
+              "seconds": 9.2,
+              "tool_calls": 3,
+              "output_tokens": 763,
+              "total_tokens": 68306
+            },
+            "explain-docs-examined": {
+              "score": 0.0,
+              "output": "`totalDocsExamined` is **7,345**.\n\nThe explain tool added a default limit of 10 to the find. The plan is a collection scan (COLLSCAN) under a LIMIT stage. It stopped after finding 10 matches for `year: 1999`, so it examined 7,345 documents and not the whole collection. It used no index (`totalKeysExamined` is 0), and the run took 6 ms.\n\nA query without that limit would scan every document in the collection.\n",
+              "seconds": 3.2,
+              "tool_calls": 1,
+              "output_tokens": 333,
+              "total_tokens": 46524
+            },
+            "distinct-languages": {
+              "score": 1.0,
+              "output": "There are **231** distinct languages across all movies' `languages` arrays.\n\nI unwound `languages`, grouped by value and counted the groups. Movies with no `languages` field are skipped. The count treats values as exact strings, so spelling or casing variants of the same language would count as separate entries.\n",
+              "seconds": 3.7,
+              "tool_calls": 1,
+              "output_tokens": 273,
+              "total_tokens": 45042
+            },
+            "nolan-avg": {
+              "score": 1.0,
+              "output": "The average imdb.rating of Christopher Nolan's movies is **8.34**, from 9 movies with numeric ratings (the unrounded value is 8.3444).\n\nThe movies are Following, Memento, Insomnia, Batman Begins, The Dark Knight, The Prestige, Interstellar, The Dark Knight Rises and Inception.\n",
+              "seconds": 3.8,
+              "tool_calls": 1,
+              "output_tokens": 418,
+              "total_tokens": 45540
+            }
+          }
+        }
+      ]
+    }
+  }
+}

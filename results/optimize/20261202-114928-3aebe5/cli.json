@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "experiment_file": "/app/experiment.json",
+  "agent": "demo.optimize_agent:create_agent",
+  "build_task": null,
+  "space": null,
+  "config": null,
+  "config_sha256": null,
+  "tune": [],
+  "tune_instructions": true,
+  "harness_version": null,
+  "custom_evaluators": [
+    "demo.evaluators:ExactFactEvaluator"
+  ],
+  "rollout": null,
+  "environment": null,
+  "objective": [
+    "maximize:ExactFactEvaluator",
+    "minimize:tokens:weight=0.5:scale=90000"
+  ],
+  "pareto": false,
+  "constraints": [
+    "ExactFactEvaluator>=baseline-0.1"
+  ],
+  "reflection_model": null,
+  "search": "demo.search:search",
+  "selection": null,
+  "score_model": null,
+  "on_iteration": null
+}

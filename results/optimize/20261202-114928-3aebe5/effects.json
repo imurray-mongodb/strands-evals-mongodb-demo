@@ -1,0 +1,165 @@
+{
+  "effects": [
+    {
+      "metric": "ExactFactEvaluator",
+      "key": "rewritten:text",
+      "level": "rewritten",
+      "reference": "default",
+      "mean": 1.3938397480803066e-15,
+      "ci90": [
+        -0.0027943720569470025,
+        0.0027943720569497885
+      ],
+      "p_positive": 0.5000000000003273,
+      "flagged": false
+    },
+    {
+      "metric": "tokens",
+      "key": "rewritten:text",
+      "level": "rewritten",
+      "reference": "default",
+      "mean": 78.4918093509003,
+      "ci90": [
+        -428.4453453255204,
+        585.4289640273206
+      ],
+      "p_positive": 0.600515463998214,
+      "flagged": false
+    }
+  ],
+  "factors": [
+    {
+      "key": "rewritten:text",
+      "kind": "text",
+      "levels": [
+        "default",
+        "rewritten"
+      ],
+      "reference": "default"
+    }
+  ],
+  "omitted": [],
+  "goals": [
+    {
+      "role": "objective",
+      "index": 0,
+      "metric": "ExactFactEvaluator",
+      "better": "higher"
+    },
+    {
+      "role": "objective",
+      "index": 1,
+      "metric": "tokens",
+      "better": "lower"
+    },
+    {
+      "role": "constraint",
+      "index": 0,
+      "metric": "ExactFactEvaluator",
+      "better": "higher"
+    }
+  ],
+  "metrics": {
+    "ExactFactEvaluator": {
+      "scale": {
+        "unit": 1.0,
+        "offset": 0.0
+      },
+      "noise": 1e-06,
+      "observations": 30,
+      "diagnostics": {
+        "n_holdout": 0,
+        "flagged": false,
+        "messages": [
+          "no held-out candidates yet"
+        ]
+      },
+      "prior_scales": {
+        "candidate": 0.002925605036656568
+      },
+      "prior_scale_weights": [
+        {
+          "scales": {
+            "candidate": 0.0025
+          },
+          "weight": 0.871650696565685
+        },
+        {
+          "scales": {
+            "candidate": 0.005
+          },
+          "weight": 0.11220776813650718
+        },
+        {
+          "scales": {
+            "candidate": 0.01
+          },
+          "weight": 0.014125239111722455
+        },
+        {
+          "scales": {
+            "candidate": 0.02
+          },
+          "weight": 0.0017660275045989166
+        },
+        {
+          "scales": {
+            "candidate": 0.04
+          },
+          "weight": 0.00021940549653163316
+        }
+      ]
+    },
+    "tokens": {
+      "scale": {
+        "unit": 179318.0,
+        "offset": 0.0
+      },
+      "noise": 1e-06,
+      "observations": 30,
+      "diagnostics": {
+        "n_holdout": 0,
+        "flagged": false,
+        "messages": [
+          "no held-out candidates yet"
+        ]
+      },
+      "prior_scales": {
+        "candidate": 0.0029499707522231615
+      },
+      "prior_scale_weights": [
+        {
+          "scales": {
+            "candidate": 0.0025
+          },
+          "weight": 0.8647800207239423
+        },
+        {
+          "scales": {
+            "candidate": 0.005
+          },
+          "weight": 0.11798447304583598
+        },
+        {
+          "scales": {
+            "candidate": 0.01
+          },
+          "weight": 0.015075263586546792
+        },
+        {
+          "scales": {
+            "candidate": 0.02
+          },
+          "weight": 0.0018918794898727853
+        },
+        {
+          "scales": {
+            "candidate": 0.04
+          },
+          "weight": 0.00023526151648137208
+        }
+      ]
+    }
+  },
+  "reason": null
+}

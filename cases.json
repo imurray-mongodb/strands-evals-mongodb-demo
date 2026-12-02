@@ -1,0 +1,74 @@
+[
+  {
+    "name": "count-all",
+    "input": "How many documents are in the movies collection?",
+    "expected": "21349",
+    "tier": "count"
+  },
+  {
+    "name": "count-1999",
+    "input": "How many movies have year equal to 1999?",
+    "expected": "515",
+    "tier": "count"
+  },
+  {
+    "name": "count-high-rated",
+    "input": "How many movies have an imdb.rating of 9.0 or higher?",
+    "expected": "30",
+    "tier": "count"
+  },
+  {
+    "name": "count-nolan",
+    "input": "How many movies list Christopher Nolan in the directors array?",
+    "expected": "9",
+    "tier": "count"
+  },
+  {
+    "name": "top-year",
+    "input": "Using the numeric year field, which year has the most movies, and how many?",
+    "expected": "2013",
+    "tier": "aggregate"
+  },
+  {
+    "name": "top-genre",
+    "input": "Which single genre appears most often across movies.genres?",
+    "expected": "Drama",
+    "tier": "aggregate"
+  },
+  {
+    "name": "top-director",
+    "input": "Which director appears most often in movies.directors?",
+    "expected": "Woody Allen",
+    "tier": "aggregate"
+  },
+  {
+    "name": "avg-drama",
+    "input": "What is the average imdb.rating of Drama movies with year 2000 or later? Round to 2 decimals.",
+    "expected": "6.67",
+    "tier": "aggregate"
+  },
+  {
+    "name": "best-popular",
+    "input": "Among movies with at least 100000 imdb votes, which has the highest imdb.rating? Give the title.",
+    "expected": "Band of Brothers",
+    "tier": "aggregate"
+  },
+  {
+    "name": "top-commenter",
+    "input": "Which name has written the most documents in the comments collection?",
+    "expected": "Mace Tyrell",
+    "tier": "aggregate"
+  },
+  {
+    "name": "index-count",
+    "input": "How many indexes does the movies collection have, not counting the default _id index?",
+    "expected": "1",
+    "tier": "schema"
+  },
+  {
+    "name": "distinct-rated",
+    "input": "How many distinct non-null values does the rated field of movies have?",
+    "expected": "17",
+    "tier": "schema"
+  }
+]

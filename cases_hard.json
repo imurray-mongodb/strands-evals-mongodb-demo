@@ -1,0 +1,62 @@
+[
+  {
+    "name": "join-most-commented",
+    "input": "Which movie has the most documents in the comments collection (join comments.movie_id to movies._id)? Give its title.",
+    "expected": "The Taking of Pelham 1 2 3",
+    "tier": "join"
+  },
+  {
+    "name": "top3-directors",
+    "input": "Among directors with at least 10 movies that have a numeric imdb.rating, which three have the highest average imdb.rating? Name all three.",
+    "expected": "Hayao Miyazaki | Satyajit Ray | Quentin Tarantino",
+    "tier": "aggregate"
+  },
+  {
+    "name": "year-as-string",
+    "input": "How many movies store the year field as a string instead of a number?",
+    "expected": "35",
+    "tier": "data-quirk"
+  },
+  {
+    "name": "viewer-beats-imdb",
+    "input": "How many movies have tomatoes.viewer.rating strictly greater than imdb.rating, counting only movies where both are numbers?",
+    "expected": "31",
+    "tier": "compare-fields"
+  },
+  {
+    "name": "dec-2010",
+    "input": "How many movies have a released date in December 2010?",
+    "expected": "70",
+    "tier": "dates"
+  },
+  {
+    "name": "genre-pair",
+    "input": "Looking only at the first two entries of each movie's genres array (ignoring their order), which pair of genres occurs together most often? Name both genres.",
+    "expected": "Comedy | Drama",
+    "tier": "aggregate"
+  },
+  {
+    "name": "big-cast",
+    "input": "How many movies have a cast array with exactly 4 entries?",
+    "expected": "20309",
+    "tier": "arrays"
+  },
+  {
+    "name": "explain-docs-examined",
+    "input": "Run an explain with executionStats for the query {year: 1999} on movies. How many documents does it examine (totalDocsExamined)?",
+    "expected": "21349",
+    "tier": "explain"
+  },
+  {
+    "name": "distinct-languages",
+    "input": "How many distinct languages appear across all movies' languages arrays?",
+    "expected": "231",
+    "tier": "aggregate"
+  },
+  {
+    "name": "nolan-avg",
+    "input": "What is the average imdb.rating of movies directed by Christopher Nolan, counting only numeric ratings? Round to 2 decimals.",
+    "expected": "8.34",
+    "tier": "aggregate"
+  }
+]

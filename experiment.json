@@ -1,0 +1,142 @@
+{
+  "cases": [
+    {
+      "name": "count-all",
+      "session_id": "87ff1739-ebe1-48c2-82f7-87940ff8d76e",
+      "input": "How many documents are in the movies collection?",
+      "expected_output": "21349",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "count-1999",
+      "session_id": "505ea068-5152-4a31-ab98-068033796fa7",
+      "input": "How many movies have year equal to 1999?",
+      "expected_output": "515",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "count-high-rated",
+      "session_id": "17ed19ff-d1ad-4a59-9333-34be9e1b17dc",
+      "input": "How many movies have an imdb.rating of 9.0 or higher?",
+      "expected_output": "30",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "count-nolan",
+      "session_id": "e801203a-d0a2-443b-89ea-15121597efeb",
+      "input": "How many movies list Christopher Nolan in the directors array?",
+      "expected_output": "9",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "top-year",
+      "session_id": "4f1adf02-fbd4-4d4d-b768-42baa72ccdf2",
+      "input": "Using the numeric year field, which year has the most movies, and how many?",
+      "expected_output": "2013",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "top-genre",
+      "session_id": "63258625-9227-4865-8371-e39f2701e739",
+      "input": "Which single genre appears most often across movies.genres?",
+      "expected_output": "Drama",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "top-director",
+      "session_id": "f8051929-5b1d-4b4c-aec8-f69bdc875434",
+      "input": "Which director appears most often in movies.directors?",
+      "expected_output": "Woody Allen",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "avg-drama",
+      "session_id": "9e90e966-b766-4703-8295-51f94fa34b62",
+      "input": "What is the average imdb.rating of Drama movies with year 2000 or later? Round to 2 decimals.",
+      "expected_output": "6.67",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "best-popular",
+      "session_id": "fea747a9-07ef-4f14-aa23-6f079de0b7a1",
+      "input": "Among movies with at least 100000 imdb votes, which has the highest imdb.rating? Give the title.",
+      "expected_output": "Band of Brothers",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "top-commenter",
+      "session_id": "0d041ac8-c29f-4be4-8ca4-3eb4f370728f",
+      "input": "Which name has written the most documents in the comments collection?",
+      "expected_output": "Mace Tyrell",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "index-count",
+      "session_id": "534c8a62-8b31-4c75-977f-d979d5daf945",
+      "input": "How many indexes does the movies collection have, not counting the default _id index?",
+      "expected_output": "1",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    },
+    {
+      "name": "distinct-rated",
+      "session_id": "7f88d673-43df-42b6-aa7a-c1eba42f71d0",
+      "input": "How many distinct non-null values does the rated field of movies have?",
+      "expected_output": "17",
+      "expected_assertion": null,
+      "expected_trajectory": null,
+      "expected_interactions": null,
+      "expected_environment_state": null,
+      "metadata": null
+    }
+  ],
+  "evaluators": [
+    {
+      "evaluator_type": "ExactFactEvaluator",
+      "name": null
+    }
+  ]
+}

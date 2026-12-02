@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "experiment_file": "/app/experiment.json",
+  "agent": "demo.optimize_agent:create_agent",
+  "build_task": null,
+  "space": null,
+  "config": null,
+  "config_sha256": null,
+  "tune": [],
+  "tune_instructions": true,
+  "harness_version": null,
+  "custom_evaluators": [
+    "demo.evaluators:ExactFactEvaluator"
+  ],
+  "rollout": null,
+  "environment": null,
+  "objective": [
+    "maximize:ExactFactEvaluator"
+  ],
+  "pareto": false,
+  "constraints": [],
+  "reflection_model": "anthropic/claude-sonnet-5-5",
+  "search": null,
+  "selection": null,
+  "score_model": null,
+  "on_iteration": null
+}

@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv312/
+__pycache__/
+*.pyc
+*.log
+nohup.out
+results/**/run.lock
