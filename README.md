@@ -1,6 +1,24 @@
 # Strands harness + MongoDB, evaluated with Strands Evals
 
+A Strands agent keeps its sessions and long-term memory in the same MongoDB Atlas deployment as the data it works on (`strands-mongodb`, the MongoDB Strands Harness SDK Integration) and queries that data through the MongoDB MCP server. This repo measures what that does for the agent, with Strands Evals.
+
 Demo only: no CI, no maintenance. See `blog/medium-post.md` for the write-up and `results/` for raw numbers.
+
+## What it shows
+- **Persistence:** a second process with no local state resumes the first one's session, and extracted memories land in Atlas.
+- **MCP:** on 22 `sample_mflix` questions the agent answered at least 21 correctly in every run with the MongoDB MCP server. Without it, it could not query the data.
+- **Skills:** MongoDB Agent Skills added about 5% to 9% more tokens per question and no accuracy on these questions.
+- **Optimize:** `strands-evals optimize` found no improvement in two runs. The starting agent already scored the maximum.
+
+## What it costs
+- About 43,000 to 46,000 tokens per question with MCP, against about 2,000 without it.
+- A read-only database user for the MCP server, plus a read-write user if you persist state.
+- Semantic memory recall needs an Atlas Vector Search index. Without one, `strands-mongodb` falls back to text matching.
+
+## When you do not need it
+If your agent runs in one process and never touches MongoDB data, Strands' built-in local file storage is enough. Use `MongoDBStorage` when the agent should resume after a restart or on a different instance, or when its state belongs next to the data it works on.
+
+Integration docs: https://www.mongodb.com/docs/atlas/ai-integrations/strands/
 
 ## Setup
 ```bash

@@ -1,10 +1,24 @@
-# Does MongoDB MCP actually make your agent better? I measured it with Strands Evals
+# What MongoDB MCP, Skills and Atlas persistence do for a Strands agent: measured
 
-*Persisting a Strands harness agent in Atlas with `strands-mongodb`, then testing MongoDB MCP and Skills with `strands-evals optimize`.*
+*A Strands harness agent that keeps its sessions and memory in the same MongoDB deployment as the data it works on, tested with Strands Evals.*
 
-Builders keep telling each other that giving an agent the MongoDB MCP server and Agent Skills makes it better at MongoDB work. I wanted to see it in numbers. I also wanted to try two new pieces from the Strands ecosystem together: `strands-mongodb`, which uses MongoDB Atlas as the backend for the Strands harness, and the `optimize` command in Strands Evals.
+A Strands agent can keep its sessions and long-term memory in MongoDB Atlas with the `strands-mongodb` package (the MongoDB Strands Harness SDK Integration), and it can query your data through the MongoDB MCP server. That puts the agent's state and the operational data it acts on in one MongoDB deployment, instead of a separate store for each. I wanted to know what that buys a builder and what it costs, so I measured it with the new `optimize` release of Strands Evals.
 
-This post covers both. The code is a small demo repo with no pipeline and no support promise. The results are real, and one of them surprised me.
+**What I found**
+
+- **MCP is what lets the agent answer from live data.** With the MongoDB MCP server, the agent answered at least 21 of 22 `sample_mflix` questions correctly in every run. Without it, the agent could not query the data.
+- **Skills did not help on these questions.** They added about 5% to 9% more tokens per question and no accuracy.
+- **`optimize` found nothing to improve,** in two runs, because the starting agent already scored the maximum.
+
+**What it costs**
+
+- About 43,000 to 46,000 tokens per question with MCP, against about 2,000 without it. The optimizer's reading is that most of this is fixed tool and skill overhead. I did not isolate it.
+- A read-only database user for the MCP server, and a separate read-write user if you persist state.
+- Semantic recall of memories needs an Atlas Vector Search index. Without one, `strands-mongodb` falls back to text matching.
+
+**When you do not need it.** If your agent runs in one process and never touches MongoDB data, the built-in local file storage in Strands is enough. The case for `MongoDBStorage` is an agent that resumes after a restart or on a different instance, or whose state belongs next to the data it works on.
+
+The code is a small demo repo with no pipeline and no support promise.
 
 ## What I built
 
@@ -12,9 +26,9 @@ Three pieces, one agent.
 
 1. **Persistence.** A Strands harness agent keeps its sessions and long-term memory in Atlas.
 2. **A three-way comparison.** The same agent answers 12 questions about the `sample_mflix` dataset in three setups:
-   - **A, baseline:** no MongoDB tools.
-   - **B, MCP:** the MongoDB MCP server, read-only.
-   - **C, MCP plus Skills:** the same MCP server plus three MongoDB Agent Skills (natural language querying, schema design, query optimizer).
+    - **A, baseline:** no MongoDB tools.
+    - **B, MCP:** the MongoDB MCP server, read-only.
+    - **C, MCP plus Skills:** the same MCP server plus three MongoDB Agent Skills (natural language querying, schema design, query optimizer).
 3. **Optimize.** `strands-evals optimize` tries to find a better configuration for variant C.
 
 Versions: `strands-mongodb` 1.0.0, `strands-agents-evals` 1.13.2, `strands-harness` 0.4.0, Claude Sonnet 5.5 for the agent.
@@ -91,9 +105,9 @@ Nine of the ten questions were answered correctly in every run by both variants.
 
 All the misses came from one question, and it is more interesting than a wrong answer. I asked for `totalDocsExamined` from an `explain` on `{year: 1999}`. My answer key said 21,349, the whole collection, because I computed it with plain pymongo. The agents reported 7,345. Looking at their answers, the MongoDB MCP `explain` tool had applied a default limit of 10, so the scan stopped after finding 10 matches. The agents said exactly that, and noted the full scan would be larger. Their answers were accurate about what the tool ran. My question did not account for the limit.
 
-I left the question and the score as they were. Rewriting an answer key after seeing the results would be a way of grading my own homework. It is also a useful reminder for builders: an agent can be honest and still disagree with your expected answer, so read the failures, don't only count them. I have recorded the default limit as feedback for the MongoDB MCP team.
+I left the question and the score as they were. Rewriting an answer key after seeing the results would make the score meaningless. It is also a useful reminder for builders: an agent can be honest and still disagree with your expected answer, so read the failures, don't only count them. I have recorded the default limit as feedback for the MongoDB MCP team.
 
-The honest summary: on 22 questions, MCP did the heavy lifting, and Skills added cost without adding accuracy. That says nothing yet about longer tasks such as designing a schema or tuning a slow query, where Skills should matter more.
+The honest summary: on 22 questions, MCP accounts for the whole difference, and Skills added cost without adding accuracy. That says nothing yet about longer tasks such as designing a schema or tuning a slow query, where Skills should matter more.
 
 ## Part 3: what `optimize` did
 
@@ -122,7 +136,7 @@ Two details so you can compare with your own runs. The held-out test split held 
 2. **Measure with ground truth, not a judge, when you can.** Questions about counts and rankings have exact answers. Compute them and score against them.
 3. **Do not assume Skills pay for themselves.** On 22 questions, including joins and data quirks, they added tokens and no accuracy. Test them on the longer jobs they are written for, such as schema design, before you count on them.
 4. **Read the failures.** My one repeated miss was a tool default I had not accounted for, not a wrong answer.
-5. **Run `optimize` in a container,** and expect "no change" as a valid result. A starting point that is already at the ceiling gives the search nothing to improve.
+5. **Run `optimize` in a container,** and expect "no change" as a valid result. A starting point that already scores the maximum gives the search nothing to improve.
 6. **Switch on memory deliberately.** Set `writable` and `extraction`, and add a vector index if recall matters.
 
 ## Try it
