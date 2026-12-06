@@ -1,8 +1,8 @@
 # Strands harness + MongoDB, evaluated with Strands Evals
 
-A Strands agent keeps its sessions and long-term memory in the same MongoDB Atlas deployment as the data it works on (`strands-mongodb`, the MongoDB Strands Harness SDK Integration) and queries that data through the MongoDB MCP server. This repo measures what that does for the agent, with Strands Evals.
+A Strands agent keeps its sessions and long-term memory in the same MongoDB Atlas deployment as the data it works on (`strands-mongodb`, the MongoDB Strands Harness SDK Integration) and queries the data through the MongoDB MCP server. This sample-repo measures what that does for the agent, with Strands Evals.
 
-Demo only: no CI, no maintenance. See `blog/medium-post.md` for the write-up and `results/` for raw numbers.
+This was created for demo purposes only: no CI, no maintenance. See `blog/medium-post.md` for the write-up and `results/` for raw numbers.
 
 ## What it shows
 - **Persistence:** a second process with no local state resumes the first one's session, and extracted memories land in Atlas.
